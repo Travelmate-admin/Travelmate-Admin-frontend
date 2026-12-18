@@ -29,9 +29,9 @@
   padding: 40px 36px;
   color: #fff;
   background:
-    radial-gradient(520px 300px at 120% -10%, rgba(255, 203, 5, 0.26), transparent 60%),
-    radial-gradient(520px 340px at -20% 120%, rgba(124, 58, 237, 0.42), transparent 60%),
-    linear-gradient(155deg, #4b2bbd 0%, #3a1f93 55%, #2a1670 100%);
+    radial-gradient(520px 300px at 120% -10%, rgba(255, 203, 5, 0.22), transparent 60%),
+    radial-gradient(520px 340px at -20% 120%, rgba(108, 43, 217, 0.30), transparent 60%),
+    linear-gradient(160deg, #1a1a4e 0%, #17173f 55%, #15152f 100%);
   overflow: hidden;
 }
 .login-aside::after {
@@ -125,8 +125,8 @@
 .login-eyebrow {
   display: inline-block;
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  color: #7c3aed;
-  background: rgba(124, 58, 237, 0.08);
+  color: #1a1a4e;
+  background: rgba(26, 26, 78, 0.08);
   padding: 5px 11px; border-radius: 999px;
   margin-bottom: 16px;
 }
@@ -153,9 +153,9 @@
 .login-input input.has-eye { padding-right: 46px; }
 .login-input input::placeholder { color: #aab0c2; }
 .login-input input:focus {
-  border-color: #7c3aed;
+  border-color: var(--primary, #ffcb05);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
+  box-shadow: 0 0 0 4px rgba(255, 203, 5, 0.18);
 }
 .login-input__eye {
   position: absolute; right: 8px;
