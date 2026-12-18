@@ -20,10 +20,47 @@
 }
 
 .login-form-wrap { display: grid; place-items: center; padding: 40px; background: var(--bg); }
-.login-form { width: 100%; max-width: 380px; }
-.login-form h2 { font-size: 1.7rem; font-weight: 800; }
+.login-form { width: 100%; max-width: 400px; }
+.login-form h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.01em; }
 .login-sub { color: var(--text-secondary); margin-bottom: 26px; }
-.login-btn { width: 100%; margin-top: 6px; padding: 13px; }
+.login-btn { width: 100%; margin-top: 10px; padding: 14px; font-weight: 700; font-size: 0.98rem; border-radius: 12px; }
+
+/* ── Fields: labelled, icon-led inputs with a clear focus ring ── */
+.login-form .field { margin-bottom: 18px; }
+.login-form .field label {
+  display: block; margin-bottom: 7px;
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.login-input { position: relative; display: flex; align-items: center; }
+.login-input__icon {
+  position: absolute; left: 14px; color: #9aa0b4; pointer-events: none;
+}
+.login-input input {
+  width: 100%; height: 50px;
+  padding: 0 44px 0 42px;
+  border: 1.5px solid var(--border, #e2e5ef); border-radius: 12px;
+  background: #fff; color: var(--text-primary, #16181f);
+  font-size: 0.98rem; font-family: inherit; outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+  box-sizing: border-box;
+}
+.login-input input::placeholder { color: #aab0c2; }
+.login-input input:focus {
+  border-color: var(--primary, #ffcb05);
+  box-shadow: 0 0 0 4px rgba(255, 203, 5, 0.18);
+}
+.login-input__eye {
+  position: absolute; right: 8px;
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border: none; background: transparent; color: #8b90a3; cursor: pointer;
+  border-radius: 8px; transition: color .15s ease, background .15s ease;
+}
+.login-input__eye:hover { color: #4b4f63; background: rgba(0,0,0,0.04); }
+.login-foot {
+  margin-top: 20px; text-align: center;
+  font-size: 0.75rem; color: var(--text-muted, #9aa0b4); letter-spacing: 0.01em;
+}
 .login-error {
   display: flex; align-items: center; gap: 9px; background: var(--red-bg);
   color: #b91c1c; padding: 11px 14px; border-radius: var(--r-sm);

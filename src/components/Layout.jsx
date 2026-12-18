@@ -32,6 +32,7 @@ export default function Layout() {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
 
   return (
     <div className="layout">
@@ -72,7 +73,7 @@ export default function Layout() {
               <div className="who-role">Administrator</div>
             </div>
           </div>
-          <button className="btn btn-ghost btn-sm logout" onClick={logout}>
+          <button className="btn btn-ghost btn-sm logout" onClick={() => setConfirmLogout(true)}>
             <IconLogout size={16} /> Sign out
           </button>
         </div>
@@ -93,6 +94,37 @@ export default function Layout() {
           <Outlet />
         </main>
       </div>
+
+      {/* Sign-out confirmation */}
+      {confirmLogout && (
+        <div
+          onClick={() => setConfirmLogout(false)}
+          style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(15,15,30,0.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}
+        >
+          <div onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" style={{
+            width: "100%", maxWidth: 380, background: "#fff", borderRadius: 16,
+            boxShadow: "0 24px 60px rgba(0,0,0,0.3)", padding: "24px 22px", textAlign: "center",
+          }}>
+            <div style={{ width: 52, height: 52, borderRadius: "50%", margin: "0 auto 14px", background: "#fef2f2", display: "flex", alignItems: "center", justifyContent: "center", color: "#dc2626" }} aria-hidden="true">
+              <IconLogout size={24} />
+            </div>
+            <div style={{ fontSize: 17, fontWeight: 800, color: "#16181f", marginBottom: 6 }}>Sign out?</div>
+            <div style={{ fontSize: 14, color: "#5b6070", lineHeight: 1.6, marginBottom: 22 }}>
+              Are you sure you want to sign out of the admin panel?
+            </div>
+            <div style={{ display: "flex", gap: 10 }}>
+              <button type="button" onClick={() => setConfirmLogout(false)} style={{
+                flex: 1, background: "#f1f2f6", color: "#16181f", border: "none", borderRadius: 11,
+                padding: "12px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit",
+              }}>Cancel</button>
+              <button type="button" onClick={() => { setConfirmLogout(false); logout(); }} style={{
+                flex: 1, background: "#dc2626", color: "#fff", border: "none", borderRadius: 11,
+                padding: "12px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit",
+              }}>Sign out</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
