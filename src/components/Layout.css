@@ -3,7 +3,10 @@
 /* ---------- Sidebar ---------- */
 .sidebar {
   width: var(--sidebar-w); flex-shrink: 0;
-  background: var(--bg-dark);
+  background:
+    radial-gradient(700px 480px at 120% 8%, rgba(124, 58, 237, 0.45), transparent 60%),
+    radial-gradient(600px 460px at -30% 85%, rgba(91, 33, 182, 0.34), transparent 60%),
+    linear-gradient(165deg, #1a1246 0%, #241658 55%, #191042 100%);
   color: var(--text-on-dark);
   display: flex; flex-direction: column;
   position: sticky; top: 0; height: 100vh;

@@ -29,9 +29,9 @@
   padding: 40px 36px;
   color: #fff;
   background:
-    radial-gradient(520px 300px at 120% -10%, rgba(255, 203, 5, 0.22), transparent 60%),
-    radial-gradient(520px 340px at -20% 120%, rgba(108, 43, 217, 0.30), transparent 60%),
-    linear-gradient(160deg, #1a1a4e 0%, #17173f 55%, #15152f 100%);
+    radial-gradient(560px 360px at 120% 0%, rgba(124, 58, 237, 0.48), transparent 60%),
+    radial-gradient(520px 380px at -20% 115%, rgba(91, 33, 182, 0.34), transparent 60%),
+    linear-gradient(160deg, #1a1246 0%, #241658 55%, #191042 100%);
   overflow: hidden;
 }
 .login-aside::after {
