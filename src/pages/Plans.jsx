@@ -37,9 +37,9 @@ export default function Plans() {
         monthly: { price: Number(form.plans.monthly.price), durationDays: Number(form.plans.monthly.durationDays) },
         yearly:  { price: Number(form.plans.yearly.price),  durationDays: Number(form.plans.yearly.durationDays) },
       },
+      // Only the Find Ride Daily plan price — the old unlock/processing fees are
+      // retired (the plan covers unlocking + booking).
       findRide: {
-        unlockFee: Number(form.findRide.unlockFee),
-        processingFee: Number(form.findRide.processingFee),
         dailyPrice: Number(form.findRide.dailyPrice),
       },
     };
@@ -47,7 +47,6 @@ export default function Plans() {
       payload.plans.daily.price, payload.plans.daily.durationDays,
       payload.plans.monthly.price, payload.plans.monthly.durationDays,
       payload.plans.yearly.price, payload.plans.yearly.durationDays,
-      payload.findRide.unlockFee, payload.findRide.processingFee,
       payload.findRide.dailyPrice,
     ];
     if (allNums.some((n) => !Number.isFinite(n) || n < 0)) {
@@ -68,8 +67,6 @@ export default function Plans() {
   if (loading || !form) {
     return <div className="loading-wrap"><IconLoader size={28} /></div>;
   }
-
-  const findTotal = Number(form.findRide.unlockFee) + Number(form.findRide.processingFee);
 
   return (
     <div>
@@ -108,38 +105,19 @@ export default function Plans() {
         ))}
       </div>
 
-      {/* Find-ride */}
+      {/* Find Ride Daily Plan — ONE payment covers searching, unlimited contact
+          unlocking and booking for 24 hours. There is no separate unlock fee or
+          processing fee any more; both are included in this plan. */}
       <div className="panel" style={{ padding: 20 }}>
-        <h3 style={{ margin: "0 0 4px" }}>Find-ride (Unlock Contact)</h3>
-        <div className="muted" style={{ fontSize: "0.82rem", marginBottom: 16 }}>
-          Fee charged when a user unlocks a rider's contact. Total paid = Unlock fee + Processing fee.
-        </div>
-        <div className="field-row" style={{ alignItems: "flex-end" }}>
-          <div className="field">
-            <label>Unlock fee (₹)</label>
-            <input type="number" min="0" value={form.findRide.unlockFee}
-              onChange={(e) => setFind("unlockFee", e.target.value)} />
-          </div>
-          <div className="field">
-            <label>Processing fee (₹)</label>
-            <input type="number" min="0" value={form.findRide.processingFee}
-              onChange={(e) => setFind("processingFee", e.target.value)} />
-          </div>
-        </div>
-        <div className="muted" style={{ fontSize: "0.82rem", marginTop: 8 }}>
-          Users will pay <b>₹{Number.isFinite(findTotal) ? findTotal : "—"}</b> total to unlock a contact.
-        </div>
-
-        <div style={{ borderTop: "1px solid #eee", margin: "18px 0 14px" }} />
         <h3 style={{ margin: "0 0 4px" }}>Find Ride Daily Plan</h3>
         <div className="muted" style={{ fontSize: "0.82rem", marginBottom: 16 }}>
-          Price of the Find Ride Daily plan (₹ / 24 hours) that lets a user request rides.
-          This is separate from the Post Ride Daily price.
+          One payment = 24 hours of unlimited ride search, contact unlocking and booking.
+          No separate unlock or processing fee. Separate from the Post Ride plans.
         </div>
         <div className="field-row" style={{ alignItems: "flex-end" }}>
           <div className="field">
             <label>Find Ride Daily price (₹ / 24h)</label>
-            <input type="number" min="0" value={form.findRide.dailyPrice ?? 1}
+            <input type="number" min="0" value={form.findRide.dailyPrice ?? 30}
               onChange={(e) => setFind("dailyPrice", e.target.value)} />
           </div>
         </div>
